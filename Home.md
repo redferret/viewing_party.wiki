@@ -19,8 +19,6 @@ end
 
 2. Next write your API call in the file `app/services/movies_api/api_calls.rb`
 ```rb
-require_relative 'endpoints'
-
 module ApiCalls
   include Endpoints
 
