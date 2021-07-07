@@ -2,7 +2,8 @@
 
 #### Fixtures with Feature Testing and setting up an API endpoint and call
 
-Feature tests can be tested with API calls by stubbing and mocking the request and API call. This is done with the `webmock` gem.
+Feature tests can be tested with API calls by stubbing and mocking the request and API call. This is done with the `webmock` gem. The gem disables rails from being able to actually send real HTTP requests when the environment is in TEST mode. If you don't stub the request your tests will always fail tell your that live HTTP requests are turned off.
+
 To setup a stub on an HTTP request on an API call do the follow...
 
 1. Make sure to have the endpoint string constant defined in the file `app/services/movies_api/endpoints.rb`
