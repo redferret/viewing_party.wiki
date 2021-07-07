@@ -59,7 +59,7 @@ RSpec.configure do |config|
     search_movies_mock_data = MoviesAPIMock::get('search_movie_result.json')
     top_movies_mock_data = MoviesAPIMock::get('top_rated_movies.json')
 
-    # Define your mock data using MoviesAPIMock::get method
+    # Define your mock data using MoviesAPIMock::get method to load the json file
 
     stub_request(:get, search_by_title_mock_path).
       with(headers: test_headers).to_return(status: 200, body: search_movies_mock_data, headers: {})
