@@ -67,7 +67,7 @@ RSpec.configure do |config|
     stub_request(:get, top_rated_movies_mock_path).
       with(headers: test_headers).to_return(status: 200, body: top_movies_mock_data, headers: {})
 
-    # Stud the Request here similar to the stub_request above
+    # Stu  the Request here similar to the `stub_request`s above
   end
 end
 ```
