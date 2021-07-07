@@ -43,7 +43,7 @@ end
 
 3. Setting up your stubbed http request and test data
 > 1. Create a mock json response by adding a JSON file in `spec/support/fixtures/mock_response_data`. You can copy the example request data from the API documentation on the API endpoint into a JSON file.
-> 2. Create your stub in the file `spec/support/fixtures/movies_api_config.rb`
+> 2. Create your stub in the file `spec/support/fixtures/movies_api_stubs.rb`
 ```rb
 RSpec.configure do |config|
   config.before(:each) do
