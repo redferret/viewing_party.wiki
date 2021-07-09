@@ -91,7 +91,7 @@ end
 ```
 And you can do your feature testing as normal without having to worry about hitting the API for real.
 
-To test your API endpoint
+To test your API endpoint, navigate to the `spec/services/api_calls_spec.rb` to write your test
 ```rb
 require 'rails_helper'
 
