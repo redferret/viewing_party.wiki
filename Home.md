@@ -9,12 +9,26 @@ To setup a stub on an HTTP request on an API call do the follow...
 1. Make sure to have the endpoint string constant defined in the file `app/services/movies_api/endpoints.rb`
 ```rb
 module Endpoints
-  API_ENDPOINT = 'https://api.themoviedb.org/3/'.freeze
+  def api_endpoint
+    'https://api.themoviedb.org/3/'.freeze
+  end
 
-  TOP_RATED_MOVIES_ENDPOINT = 'movie/top_rated'.freeze
-  SEARCH_BY_TITLE_ENDPOINT = 'search/movie'.freeze
-  # Your endpoint constant here
+  def top_rated_movies_endpoint
+    'movie/top_rated'.freeze
+  end
+
+  def search_by_title_endpoint
+    'search/movie'.freeze
+  end
+
+  def trending_movies_endpoint
+    'trending/movie/week'.freeze
+  end
+
+  # define your endpoint
+
 end
+
 ```
 
 2. TDD your API endpoint, navigate to the `spec/services/api_calls_spec.rb` to write your test
@@ -61,15 +75,15 @@ RSpec.configure do |config|
       'User-Agent'=>'Faraday v1.5.0'
     }
 
-    search_by_title_mock_path = EndpointStitch::stitch(MoviesAPI::Client::SEARCH_BY_TITLE_ENDPOINT) << '&query=Movie%20Title'
-    top_rated_movies_mock_path = EndpointStitch::stitch(MoviesAPI::Client::TOP_RATED_MOVIES_ENDPOINT)
-
-    # Define your path similar to the above mock paths
-
+    search_by_title_mock_path = EndpointStitch::stitch(MoviesAPI::Client::search_by_title_endpoint) << '&query=Movie%20Title'
+    top_rated_movies_mock_path = EndpointStitch::stitch(MoviesAPI::Client::top_rated_movies_endpoint)
+    test_endpoint_path = EndpointStitch::stitch('test/endpoint')
+    trending_movies_mock_path = EndpointStitch::stitch(MoviesAPI::Client::trending_movies_endpoint)
+    
     search_movies_mock_data = MoviesAPIMock::get('search_movie_result.json')
     top_movies_mock_data = MoviesAPIMock::get('top_rated_movies.json')
-
-    # Define your mock data using MoviesAPIMock::get method to load the json file
+    test_endpoint_data = MoviesAPIMock::get('test_endpoint.json')
+    trending_movies_mock_data = MoviesAPIMock::get('trending_movies.json')
 
     stub_request(:get, search_by_title_mock_path).
       with(headers: test_headers).to_return(status: 200, body: search_movies_mock_data, headers: {})
@@ -77,30 +91,40 @@ RSpec.configure do |config|
     stub_request(:get, top_rated_movies_mock_path).
       with(headers: test_headers).to_return(status: 200, body: top_movies_mock_data, headers: {})
 
-    # Stub the Request here similar to the `stub_request` above
+    stub_request(:get, test_endpoint_path).
+      with(headers: test_headers).to_return(status: 200, body: test_endpoint_data, headers: {})
+
+    stub_request(:get, trending_movies_mock_path).
+      with(headers: test_headers).to_return(status: 200, body: trending_movies_mock_data, headers: {})
   end
 end
+
 ```
 4. Next write your API call in the file `app/services/movies_api/api_calls.rb`
 ```rb
+require_relative 'endpoints'
+
 module ApiCalls
-  include Endpoints
+  extend Endpoints
 
   def top_rated_movies
-    response = get TOP_RATED_MOVIES_ENDPOINT
+    response = get top_rated_movies_endpoint
     response['results']
   end
 
   def search_by_title(title)
-    response = get SEARCH_BY_TITLE_ENDPOINT, params: {
+    response = get search_by_title_endpoint, params: {
       query: title
     }
     response['results']
   end
 
-  # Add your API call here utilizing your endpoint string constant
-
+  def trending_movies
+    response = get trending_movies_endpoint
+    response['results']
+  end
 end
+
 ```
 
 You are all done, now you can implement your API call in your controllers like this
