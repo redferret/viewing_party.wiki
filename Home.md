@@ -6,7 +6,7 @@ Feature tests can be tested with API calls by stubbing and mocking the request a
 
 To setup a stub on an HTTP request on an API call do the follow...
 
-1. Make sure to have the endpoint string constant defined in the file `app/services/movies_api/endpoints.rb`
+1. Make sure to have the endpoint helper defined in the file `app/services/movies_api/endpoints.rb`, if you need to concat additional stuff to your endpoint you can pass that into this helper.
 ```rb
 module Endpoints
   def api_endpoint
