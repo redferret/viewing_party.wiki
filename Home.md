@@ -79,11 +79,15 @@ RSpec.configure do |config|
     top_rated_movies_mock_path = EndpointStitch::stitch(MoviesAPI::Client::top_rated_movies_endpoint)
     test_endpoint_path = EndpointStitch::stitch('test/endpoint')
     trending_movies_mock_path = EndpointStitch::stitch(MoviesAPI::Client::trending_movies_endpoint)
+
+    # 1. Add your path variable similar to the above variables
     
     search_movies_mock_data = MoviesAPIMock::get('search_movie_result.json')
     top_movies_mock_data = MoviesAPIMock::get('top_rated_movies.json')
     test_endpoint_data = MoviesAPIMock::get('test_endpoint.json')
     trending_movies_mock_data = MoviesAPIMock::get('trending_movies.json')
+
+    # 2. Add your variable to hold the mocked data from the JSON file your created
 
     stub_request(:get, search_by_title_mock_path).
       with(headers: test_headers).to_return(status: 200, body: search_movies_mock_data, headers: {})
@@ -96,6 +100,9 @@ RSpec.configure do |config|
 
     stub_request(:get, trending_movies_mock_path).
       with(headers: test_headers).to_return(status: 200, body: trending_movies_mock_data, headers: {})
+
+    # 3. Stub the request similar to the ones above
+
   end
 end
 
@@ -123,6 +130,9 @@ module ApiCalls
     response = get trending_movies_endpoint
     response['results']
   end
+
+  # add your API call here
+
 end
 
 ```
